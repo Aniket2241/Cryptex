@@ -103,21 +103,25 @@ export default function Cryptochart() {
                     </td>
                     <td
                       className={`py-3 text-md md:text-lg ${
+                        crypto.price_change_percentage_24h!=null &&
                         crypto.price_change_percentage_24h < 0
                           ? 'text-red-400'
                           : 'text-green-400'
                       }`}
                     >
-                      {crypto.price_change_percentage_24h.toFixed(2)}%
+                      {crypto.price_change_percentage_24h!=null ?
+                      `${crypto.price_change_percentage_24h.toFixed(2)}%`:'N/A'}
                     </td>
                     <td
                       className={`py-3 text-md md:text-lg ${
+                        crypto.market_cap_change_percentage_24h != null &&
                         crypto.market_cap_change_percentage_24h < 0
                           ? 'text-red-400'
                           : 'text-green-400'
                       }`}
                     >
-                      {crypto.market_cap_change_percentage_24h.toFixed(2)}%
+                      {crypto.market_cap_change_percentage_24h != null
+    ? ` ${crypto.market_cap_change_percentage_24h.toFixed(2)}%`:'N/A'}
                     </td>
                   </tr>
                 ))}
