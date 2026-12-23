@@ -7,5 +7,5 @@ app.get("/",(req,res)=>{
     res.send(Data);
 });
 app.listen(4000,()=>{
-    console.log("server started at port 5000");
+    console.log("server started at port 4000");
 })
